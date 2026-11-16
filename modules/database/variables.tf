@@ -11,17 +11,18 @@ variable "environment" {
   type        = string
 }
 
+variable "security_group_id" {
+  description = "Security group ID for RDS."
+  type        = string
+}
+
 variable "private_subnets_ids" {
-  type = list(string)
+  description = "List of IDs of the private subnets."
+  type        = list(string)
   validation {
     condition     = length(var.private_subnets_ids) >= 2
     error_message = "Subnet Group needs at least 2 subnets in different AZs."
   }
-}
-
-variable "security_group_id" {
-  description = "Security group ID for RDS."
-  type        = string
 }
 
 variable "availability_zone" {
@@ -105,4 +106,16 @@ variable "force_ssl" {
   description = "Force the SSL/TLS connection usage (parameter rds.force_ssl)."
   type        = bool
   default     = true
+}
+
+variable "backup_window" {
+  description = "The daily time range (in UTC) during which automated backups are created if automated backups are enabled (format: 'hh24:mi-hh24:mi')."
+  type        = string
+  default     = "03:00-04:00"
+}
+
+variable "maintenance_window" {
+  description = "The weekly time range (in UTC) during which system maintenance can occur (format: 'ddd:hh24:mi-ddd:hh24:mi')."
+  type        = string
+  default     = "sun:04:30-sun:05:30"
 }

@@ -2,7 +2,7 @@
 locals {
   name_prefix   = "${var.project_name}-${var.environment}"
   engine_major  = split(".", var.engine_version)[0]
-  parameter_fam = "postgres${local.engine_major}"
+  parameter_fam = "${var.engine}${local.engine_major}"
 }
 
 resource "random_password" "database_password" {
@@ -11,11 +11,11 @@ resource "random_password" "database_password" {
   override_special = "!#$%^&*()-_=+[]{}<>:?"
 }
 
-resource "aws_db_subnet_group" "sng_database" {
-  name       = lower("${local.name_prefix}-sng-database")
+resource "aws_db_subnet_group" "dsg_database" {
+  name       = lower("${local.name_prefix}-dsg-database")
   subnet_ids = var.private_subnets_ids
   tags = {
-    Name        = "${local.name_prefix}-sng-database"
+    Name        = "${local.name_prefix}-dsg-database"
     Project     = "${var.project_name}"
     Environment = "${var.environment}"
     Workspace   = "${terraform.workspace}"
@@ -24,10 +24,10 @@ resource "aws_db_subnet_group" "sng_database" {
   }
 }
 
-resource "aws_db_parameter_group" "dbp_database" {
+resource "aws_db_parameter_group" "dpg_database" {
   name_prefix = lower("${local.name_prefix}-${local.parameter_fam}-")
   family      = local.parameter_fam
-  description = "Parameters of ${local.name_prefix}"
+  description = "Parameters ${var.engine} of ${local.name_prefix}"
   parameter {
     name  = "rds.force_ssl"
     value = var.force_ssl ? "1" : "0"
@@ -54,13 +54,13 @@ resource "aws_db_instance" "rds_database" {
   port                         = var.port
   multi_az                     = false
   availability_zone            = var.availability_zone
-  db_subnet_group_name         = aws_db_subnet_group.sng_database.name
+  db_subnet_group_name         = aws_db_subnet_group.dsg_database.name
   vpc_security_group_ids       = [var.security_group_id]
   publicly_accessible          = true
-  parameter_group_name         = aws_db_parameter_group.dbp_database.name
+  parameter_group_name         = aws_db_parameter_group.dpg_database.name
   backup_retention_period      = var.backup_retention_period
-  backup_window                = "03:00-04:00"
-  maintenance_window           = "sun:04:30-sun:05:30"
+  backup_window                = var.backup_window
+  maintenance_window           = var.maintenance_window
   copy_tags_to_snapshot        = true
   deletion_protection          = var.deletion_protection
   skip_final_snapshot          = var.skip_final_snapshot
