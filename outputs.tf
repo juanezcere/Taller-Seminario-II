@@ -22,22 +22,24 @@ output "workers_public_ip" {
 
 output "rds_endpoint" {
   description = "The connection endpoint for the RDS instance."
-  value = module.database.rds_endpoint
+  value       = module.database.rds_endpoint
 }
 
 output "rds_password" {
   description = "The password of the RDS instance."
-  value = module.database.rds_password
+  value       = module.database.rds_password
+  sensitive   = true
 }
 
 output "cache_endpoint" {
   description = "The connection endpoint for the cache instance."
-  value = module.cache.cache_endpoint
+  value       = module.cache.cache_primary_endpoint
 }
 
 output "cache_password" {
   description = "The password of the cache instance."
-  value = module.cache.cache_password
+  value       = module.cache.cache_password
+  sensitive   = true
 }
 
 output "n8n_encryption_key" {

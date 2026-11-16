@@ -56,7 +56,7 @@ resource "aws_elasticache_replication_group" "cache_cluster" {
   automatic_failover_enabled = local.ha_enabled
   multi_az_enabled           = local.ha_enabled
   subnet_group_name          = aws_elasticache_subnet_group.esg_cache.name
-  security_group_ids         = [aws_security_group.redis.id]
+  security_group_ids         = [var.security_group_id]
   at_rest_encryption_enabled = true
   transit_encryption_enabled = true
   auth_token                 = random_password.cache_password.result
