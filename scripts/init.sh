@@ -11,7 +11,7 @@ fi
 
 echo "Initializing using backend file '$BACKEND_FILE'."
 
-terraform init -backend-config="$BACKEND_FILE" "$@"
+terraform init -backend-config="$BACKEND_FILE"
 
 echo "Selecting or creating workspace '$WORKSPACE'."
 
