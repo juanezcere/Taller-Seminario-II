@@ -10,6 +10,11 @@ output "efs_id" {
   value       = module.storage.efs_id
 }
 
+output "efs_dns_name" {
+  description = "The DNS of the main Elastic File System (EFS)."
+  value       = module.storage.efs_dns_name
+}
+
 output "masters_public_ip" {
   description = "List of public IP addresses assigned to the master EC2 instances."
   value       = module.compute.masters_public_ip
@@ -25,6 +30,21 @@ output "rds_endpoint" {
   value       = module.database.rds_endpoint
 }
 
+output "rds_port" {
+  description = "The connection port for the RDS instance."
+  value       = module.database.rds_port
+}
+
+output "rds_username" {
+  description = "The username to access to the RDS instance."
+  value       = module.database.rds_username
+}
+
+output "rds_database" {
+  description = "The default database name for the RDS instance."
+  value       = module.database.rds_name
+}
+
 output "rds_password" {
   description = "The password of the RDS instance."
   value       = module.database.rds_password
@@ -34,6 +54,12 @@ output "rds_password" {
 output "cache_endpoint" {
   description = "The connection endpoint for the cache instance."
   value       = module.cache.cache_primary_endpoint
+}
+
+output "cache_port" {
+  description = "The connection port for the cache instance."
+  value       = module.database.rds_password
+  sensitive   = true
 }
 
 output "cache_password" {

@@ -151,12 +151,12 @@ resource "aws_security_group_rule" "nodeport_admin" {
 # por lo que se expone publicamente para que los usuarios accedan a la app.
 resource "aws_security_group_rule" "app_balancer_public" {
   type              = "ingress"
-  from_port         = 8000
-  to_port           = 8000
+  from_port         = 30678
+  to_port           = 30678
   protocol          = "tcp"
   cidr_blocks       = ["0.0.0.0/0"]
   security_group_id = aws_security_group.sg_master.id
-  description       = "App via K3s LoadBalancer (balancer-service :8000) public"
+  description       = "App via K3s LoadBalancer public"
 }
 
 # Trafico interno entre los nodos del cluster (flannel VXLAN,

@@ -1,5 +1,14 @@
 # === Main terraform project === #
 
+data "http" "my_public_ip" {
+  url = "https://checkip.amazonaws.com"
+}
+
+locals {
+  my_ip_cidr = "${chomp(data.http.my_public_ip.response_body)}/32"
+  admin_cidr_blocks = distinct(concat(var.admin_cidr_blocks, [local.my_ip_cidr]))
+}
+
 module "network" {
   source          = "./modules/network"
   project_name    = var.project_name
@@ -15,7 +24,7 @@ module "security" {
   project_name      = var.project_name
   environment       = var.environment
   vpc_id            = module.network.vpc_id
-  admin_cidr_blocks = var.admin_cidr_blocks
+  admin_cidr_blocks = local.admin_cidr_blocks
 }
 
 module "storage" {
