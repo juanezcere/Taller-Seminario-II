@@ -58,8 +58,7 @@ output "cache_endpoint" {
 
 output "cache_port" {
   description = "The connection port for the cache instance."
-  value       = module.database.rds_password
-  sensitive   = true
+  value       = module.cache.cache_port
 }
 
 output "cache_password" {

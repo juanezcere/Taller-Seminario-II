@@ -2,7 +2,7 @@
 
 output "rds_endpoint" {
   description = "The connection endpoint for the RDS instance."
-  value       = aws_db_instance.rds_database.endpoint
+  value       = aws_db_instance.rds_database.address
 }
 
 output "rds_port" {

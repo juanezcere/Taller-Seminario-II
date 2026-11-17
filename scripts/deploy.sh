@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Despliega (o actualiza) n8n en el cluster K3s con el chart local helm/n8n,
-# tomando endpoints y credenciales de los outputs de Terraform del workspace
-# activo.
-#
-# Requisitos: terraform apply ya ejecutado, helm y kubectl instalados, y el
-# kubeconfig descargado con el output `lens_kubeconfig_fetch_command`.
-#
-# Uso: ./scripts/deploy-n8n.sh [args adicionales para helm upgrade]
 set -euo pipefail
 
 WORKSPACE="$(terraform workspace show)"
@@ -27,6 +19,8 @@ scp -P 22 -i "$KEY_PATH" \
     exit 1
   }
 
+sed -i -E "s|(server: https://)(0\.0\.0\.0\|127\.0\.0\.1):6443|\1${MASTER_IP}:6443|g" "$CONFIG_FILE"
+
 if [ ! -f "$CONFIG_FILE" ]; then
   echo "ERROR: Kubeconfig file '$CONFIG_FILE' does not exist." >&2
   exit 1
@@ -42,9 +36,9 @@ SECRET_NAME="n8n-secrets"
 
 tf_out() { terraform output -raw "$1"; }
 
-echo "Workspace: $WORKSPACE | kubeconfig: $KUBECONFIG | namespace: $NAMESPACE"
-
 export KUBECONFIG="$CONFIG_FILE"
+
+echo "Workspace: $WORKSPACE | kubeconfig: $KUBECONFIG | namespace: $NAMESPACE"
 
 kubectl create namespace "$NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
 
